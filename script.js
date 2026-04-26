@@ -1,5 +1,5 @@
 // ===============================
-// SCROLL ANIMATION (SMOOTH + OPTIMIZED)
+// SCROLL REVEAL ANIMATION
 // ===============================
 
 const reveals = document.querySelectorAll(".reveal");
@@ -8,7 +8,6 @@ const observer = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
     if (entry.isIntersecting) {
       entry.target.classList.add("active");
-      observer.unobserve(entry.target); // animate only once
     }
   });
 }, {
@@ -19,20 +18,29 @@ reveals.forEach(el => observer.observe(el));
 
 
 // ===============================
-// HERO SLIDER (SAFE + SMOOTH)
+// HERO TEXT ANIMATION
 // ===============================
 
-const slides = document.querySelectorAll(".slide");
-let index = 0;
+window.addEventListener("load", () => {
+  const hero = document.querySelector(".hero-left");
+  if (hero) {
+    hero.classList.add("active");
+  }
+});
 
-if (slides.length > 0) {
-  slides[0].classList.add("active"); // ensure first slide is visible
 
-  setInterval(() => {
-    slides[index].classList.remove("active");
+// ===============================
+// NAVBAR SCROLL EFFECT
+// ===============================
 
-    index = (index + 1) % slides.length;
+const navbar = document.querySelector(".navbar");
 
-    slides[index].classList.add("active");
-  }, 4000); // slower = more premium feel
-}
+window.addEventListener("scroll", () => {
+  if (window.scrollY > 50) {
+    navbar.style.background = "rgba(0,0,0,0.95)";
+    navbar.style.boxShadow = "0 2px 10px rgba(0,0,0,0.5)";
+  } else {
+    navbar.style.background = "rgba(0,0,0,0.85)";
+    navbar.style.boxShadow = "none";
+  }
+});

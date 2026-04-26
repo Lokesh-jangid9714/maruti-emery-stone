@@ -1,4 +1,4 @@
-/* RESET */
+/* ================= RESET ================= */
 *{
   margin:0;
   padding:0;
@@ -13,17 +13,17 @@ html{
 body{
   background:#111;
   color:#fff;
-  padding-top:70px; /* navbar fix */
+  padding-top:70px;
 }
 
-/* CONTAINER (important missing piece) */
+/* ================= CONTAINER ================= */
 .container{
   width:90%;
   max-width:1200px;
   margin:auto;
 }
 
-/* NAVBAR */
+/* ================= NAVBAR ================= */
 .navbar {
   position: fixed;
   width: 100%;
@@ -41,12 +41,10 @@ body{
   align-items: center;
 }
 
-/* LOGO */
 .logo {
   font-size: 22px;
   font-weight: 600;
   color: #fff;
-  letter-spacing: 1px;
 }
 
 /* MENU */
@@ -64,7 +62,6 @@ body{
   transition: 0.3s;
 }
 
-/* HOVER */
 .nav-menu a:hover {
   color: #f5c542;
 }
@@ -84,69 +81,108 @@ body{
   width: 100%;
 }
 
-/* HERO */
-.hero{
-  height:100vh;
-  position:relative;
-  overflow:hidden;
+/* ================= HERO NEW ================= */
+.hero-new {
+  display: flex;
+  align-items: center;
+  min-height: 100vh;
+  background: #0f0f0f;
 }
 
-/* DARK OVERLAY (BIG IMPACT 🔥) */
-.hero::after{
-  content:"";
-  position:absolute;
-  width:100%;
-  height:100%;
-  background:rgba(0,0,0,0.5);
-  top:0;
-  left:0;
+/* LEFT */
+.hero-left {
+  flex: 1;
+  padding: 80px;
+  background: #1a1a1a;
+  clip-path: polygon(0 0, 100% 0, 85% 100%, 0% 100%);
+  z-index: 2;
+
+  opacity: 0;
+  transform: translateX(-50px);
+  transition: 1s ease;
 }
 
-.slide{
-  position:absolute;
-  width:100%;
-  height:100%;
-  background-size:cover;
-  background-position:center;
-  opacity:0;
-  transition:1.5s ease-in-out;
+.hero-left.active {
+  opacity: 1;
+  transform: translateX(0);
 }
 
-.slide.active{
-  opacity:1;
+.hero-left h1 {
+  font-size: 42px;
+  margin-bottom: 15px;
 }
 
-/* HERO TEXT */
-.hero-text{
-  position:absolute;
-  top:50%;
-  left:50%;
-  transform:translate(-50%,-50%);
-  text-align:center;
-  z-index:2;
+.hero-left p {
+  font-size: 18px;
+  color: #ccc;
+  margin-bottom: 25px;
 }
 
-.hero-text h2{
-  font-size:42px;
-  margin-bottom:12px;
-  font-weight:600;
+/* BUTTONS */
+.hero-buttons {
+  display: flex;
+  gap: 15px;
 }
 
-.hero-text p{
-  font-size:18px;
-  color:#ddd;
+/* BUTTON */
+.btn {
+  padding: 10px 22px;
+  background: #f5c542;
+  color: #000;
+  text-decoration: none;
+  border-radius: 5px;
+  font-weight: 500;
+  transition: 0.3s;
 }
 
-/* SECTION */
+.btn:hover {
+  background: #e0b437;
+}
+
+/* OUTLINE BUTTON */
+.btn-outline {
+  background: transparent;
+  border: 2px solid #f5c542;
+  color: #f5c542;
+}
+
+.btn-outline:hover {
+  background: #f5c542;
+  color: #000;
+}
+
+/* RIGHT */
+.hero-right {
+  flex: 1;
+  height: 100%;
+}
+
+.hero-right img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ================= SECTION ================= */
 .section{
   padding:100px 0;
+}
+
+.section h2{
+  font-size:32px;
+  margin-bottom:20px;
+}
+
+.section p{
+  color:#ccc;
+  line-height:1.7;
 }
 
 .dark{
   background:#1a1a1a;
 }
 
-/* FEATURES */
+/* ================= FEATURES ================= */
 .features{
   display:flex;
   justify-content:space-around;
@@ -160,7 +196,6 @@ body{
   background:#333;
   padding:20px 30px;
   border-radius:10px;
-  font-weight:500;
   transition:0.3s;
 }
 
@@ -169,7 +204,7 @@ body{
   transform:translateY(-5px);
 }
 
-/* GRID */
+/* ================= GRID ================= */
 .grid{
   display:flex;
   gap:20px;
@@ -195,14 +230,19 @@ body{
   margin-bottom:10px;
 }
 
-/* FACTORY IMAGES FIX */
+/* FACTORY */
 #factory .grid img{
-  width:100%;
   flex:1 1 30%;
+  width:100%;
   border-radius:10px;
+  transition:0.3s;
 }
 
-/* ANIMATION */
+#factory .grid img:hover{
+  transform:scale(1.05);
+}
+
+/* ================= ANIMATION ================= */
 .reveal{
   opacity:0;
   transform:translateY(80px);
@@ -214,7 +254,7 @@ body{
   transform:translateY(0);
 }
 
-/* CONTACT */
+/* ================= CONTACT ================= */
 .contact-box {
   display: flex;
   gap: 30px;
@@ -236,32 +276,41 @@ body{
   width:100%;
 }
 
-/* BUTTON (you forgot this earlier) */
-.btn {
-  display:inline-block;
-  margin-top:15px;
-  padding:10px 20px;
-  background:#f5c542;
-  color:#000;
-  text-decoration:none;
-  border-radius:5px;
-  font-weight:500;
-  transition:0.3s;
+/* ================= FOOTER ================= */
+.footer{
+  text-align:center;
+  padding:20px;
+  background:#000;
+  color:#aaa;
 }
 
-.btn:hover{
-  background:#e0b437;
-}
-
-/* MOBILE */
+/* ================= MOBILE ================= */
 @media(max-width:768px){
 
-  .hero-text h2{
+  .hero-new{
+    flex-direction:column;
+  }
+
+  .hero-left{
+    clip-path:none;
+    padding:40px 20px;
+    text-align:center;
+  }
+
+  .hero-left h1{
     font-size:28px;
   }
 
-  .hero-text p{
+  .hero-left p{
     font-size:15px;
+  }
+
+  .hero-buttons{
+    justify-content:center;
+  }
+
+  .hero-right{
+    height:250px;
   }
 
   .grid{
@@ -269,7 +318,7 @@ body{
   }
 
   .nav-menu{
-    display:none; /* we can add hamburger later */
+    display:none;
   }
 
   .features{
