@@ -44,3 +44,26 @@ window.addEventListener("scroll", () => {
     navbar.style.boxShadow = "none";
   }
 });
+
+
+// ===============================
+// IMAGE CLICK DROPDOWN MENU
+// ===============================
+
+document.addEventListener('DOMContentLoaded', function() {
+    // Select all product images that have the trigger class
+    const productImages = document.querySelectorAll('.product-trigger');
+
+    productImages.forEach(img => {
+        img.addEventListener('click', function() {
+            // Find the parent card of the clicked image
+            const card = this.closest('.card');
+            
+            // Find the dropdown list inside that specific card
+            const dropdownList = card.querySelector('.dropdown-list');
+            
+            // Toggle the 'open' class to show/hide the list
+            dropdownList.classList.toggle('open');
+        });
+    });
+});
